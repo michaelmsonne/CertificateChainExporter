@@ -95,23 +95,19 @@ You can either clone this repository and build the project yourself or use the p
 
 ## Usage
 
-```bash
-Tool token-based <token> [<destination>]
+Export the Authenticode signing certificate and the certificate chain from a signed executable:
+
+```powershell
+.\CertificateChainExporter.exe <binary_path> [output.pem]
 ```
 
-etc.: 
-```bash
-Tool token-based <token> [<destination>]
+When `output.pem` is omitted, the tool creates `<binary_name>.pem` in the current directory. The output contains one PEM-encoded certificate for each element in the chain, starting with the signer certificate. The console displays the input and output paths, certificate count and chain-check result; warnings include relevant certificate validity dates in UTC. Interactive output uses green for successful results, yellow for warnings and red for errors; redirected output remains plain text.
+
+Chain building checks certificate validity at the current system time and does not check revocation. Available certificates are exported even if those checks fail, with a warning. A signing certificate can be expired today while a signature remains valid because of a trusted timestamp. This tool does not verify the file's signature or timestamp; use Windows Authenticode verification separately, for example:
+
+```powershell
+Get-AuthenticodeSignature -LiteralPath 'C:\path\to\installer.exe' | Format-List Status, StatusMessage
 ```
-# 🔧 How to Use
-
-1. **Launch the Tool** as Administrator.
-2. ..
-
-Paramenters:
-
-- ACCESS_TOKEN: Replace this with your personal access token.
-- -all:
 
 # Final thoughts
 This is not an exhaustive method to retrieve every artifact...
