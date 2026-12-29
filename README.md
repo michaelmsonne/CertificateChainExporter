@@ -29,6 +29,7 @@
 - [Features](#features)
 - [Getting started](#getting-started)
 - [Usage](#usage)
+- [How the tool works](#how-the-tool-works)
 - [Chain checks and signature verification](#chain-checks-and-signature-verification)
 - [Repository structure](#repository-structure)
 - [Contributing and support](#contributing-and-support)
@@ -113,6 +114,51 @@ The PEM contains the available chain certificates, starting with the signer. The
 | `0` | Certificates were exported, including when chain checks produced a warning |
 | `1` | An input, certificate, or file operation failed |
 | `2` | The number of command-line arguments was invalid |
+
+## How the tool works
+
+### Libraries and framework
+
+The application is a native Windows console executable targeting **.NET Framework 4.8**. It uses framework libraries from the project references; no third-party NuGet packages are required.
+
+| Library or namespace | Purpose |
+|----------------------|---------|
+| `System` | Console output, strings, conversions, exceptions and base application types. |
+| `System.IO` | File existence checks, path handling, directory creation and UTF-8 file output. |
+| `System.Security.Cryptography` | Cryptographic exception types used while reading signed files and certificates. |
+| `System.Security.Cryptography.X509Certificates` | Authenticode signer extraction, `X509Certificate2`, `X509Chain`, chain elements and chain status. |
+| `System.Text` | `StringBuilder` assembly and UTF-8 encoding without a byte-order mark. |
+| Windows certificate APIs exposed through .NET | Resolve the signed file's signer certificate and build the available chain. |
+
+The project is a .NET Framework 4.8 console application, so it is Windows-native and does not require a cross-platform .NET runtime installation.
+
+### Processing flow
+
+1. **Validate arguments** - The application accepts one required binary path and one optional PEM output path. With no arguments or too many arguments, it prints the usage text and exits with code `2`.
+2. **Resolve paths** - The input is converted to a full path and must exist. A relative output path is resolved from the current directory. If no output path is provided, the tool uses `<binary_name>.pem`.
+3. **Protect the input** - The tool refuses to overwrite the input binary when the input and output paths resolve to the same location.
+4. **Create directories** - Any missing directory in the output path is created automatically.
+5. **Read the Authenticode signer** - `X509Certificate.CreateFromSignedFile(binaryPath)` reads the certificate embedded in the signed file. It is wrapped in `X509Certificate2` for chain-building operations.
+6. **Build the certificate chain** - `X509Chain.Build(signer)` asks Windows to build the available chain from the signer to trusted or higher-level certificates. Revocation checking is disabled with `X509RevocationMode.NoCheck`.
+7. **Serialize chain certificates** - Each `X509ChainElement.Certificate.RawData` value is Base64-encoded, wrapped at 64 characters, and written with `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` delimiters. Certificates follow the chain order, beginning with the signer.
+8. **Write the output** - The complete PEM text is written as UTF-8 without a byte-order mark. The output file is overwritten if it already exists.
+9. **Report success or warnings** - The console reports the input path, output path, certificate count and chain status. Green indicates success, yellow indicates a chain warning, and red indicates an error. Redirected streams remain plain text.
+10. **Report validity issues** - If the chain does not pass, the tool prints chain and element status and identifies certificates flagged with `X509ChainStatusFlags.NotTimeValid`, including their subject and UTC validity period.
+
+### PEM output format
+
+The result is a text file containing one or more certificate blocks:
+
+```text
+-----BEGIN CERTIFICATE-----
+Base64 certificate data, wrapped at 64 characters
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+Next certificate
+-----END CERTIFICATE-----
+```
+
+The tool exports the certificates found in the Windows chain. It does not add certificates that Windows could not build into the chain.
 
 ## Chain checks and signature verification
 
