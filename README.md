@@ -110,9 +110,9 @@ The PEM contains the available chain certificates, starting with the signer. The
 
 | Code | Meaning |
 |------|---------|
-| `0` | Certificates were exported, including when chain checks produced a warning. |
-| `1` | An input, certificate, or file operation failed. |
-| `2` | The number of command-line arguments was invalid. |
+| `0` | Certificates were exported, including when chain checks produced a warning |
+| `1` | An input, certificate, or file operation failed |
+| `2` | The number of command-line arguments was invalid |
 
 ## Chain checks and signature verification
 
@@ -128,11 +128,11 @@ Get-AuthenticodeSignature -LiteralPath 'C:\path\to\installer.exe' | Format-List 
 
 | Path | Description |
 |------|-------------|
-| `src/CertificateChainExporter/` | Visual Studio solution and C# application. |
-| `docs/images/` | Screenshots of the original Microsoft tool. |
-| [CHANGELOG.md](CHANGELOG.md) | Version history. |
-| [SECURITY.md](SECURITY.md) | Security policy. |
-| [LICENSE.md](LICENSE.md) | License terms. |
+| `src/CertificateChainExporter/` | Visual Studio solution and C# application |
+| `docs/images/` | Screenshots |
+| [CHANGELOG.md](CHANGELOG.md) | Version history |
+| [SECURITY.md](SECURITY.md) | Security policy |
+| [LICENSE.md](LICENSE.md) | License terms |
 
 ## Contributing and support
 
