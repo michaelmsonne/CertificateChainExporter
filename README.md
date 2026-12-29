@@ -39,7 +39,7 @@
 
 A Windows command-line tool written in C# that exports an Authenticode signing certificate and its available certificate chain to a PEM file.
 
-Sometimes, when digging around in strange corners, you find interesting files! Some time ago, I found `CertificateChainExporter.exe`, a Microsoft code-signed tool downloaded from [download.microsoft.com](https://download.microsoft.com/), and wanted to share the discovery here 🤣
+Sometimes, when digging around in strange corners, you find interesting files! Some time ago, I found `CertificateChainExporter.exe`, a Microsoft code-signed tool downloaded from [download.microsoft.com](https://download.microsoft.com/download/8066229f-154d-4fa5-874f-6ba24977a098/CertificateChainExporter.exe), and wanted to share the discovery here 🤣
 
 In my Microsoft Defender XDR view, the file appeared with **Unknown** reputation and low prevalence. That observation does not mean Defender XDR cannot recognize the file or that the file is unsafe.
 
@@ -58,6 +58,10 @@ This repository provides a separate C# implementation that exports code-signing 
 **Download history**
 
 ![Microsoft Edge download history showing CertificateChainExporter.exe](docs/images/edge-download.png)
+
+**VirusTotal result**
+
+![VirusTotal result for CertificateChainExporter.exe](docs/images/virustotal-certificatechainexporter.png)
 
 ## Features
 
