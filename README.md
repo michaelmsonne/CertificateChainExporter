@@ -1,7 +1,5 @@
 # Certificate Chain Exporter
 
-A Windows command-line tool written in C# that exports an Authenticode signing certificate and its available certificate chain to a PEM file.
-
 <p align="center">
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/michaelmsonne/CertificateChainExporter?include_prereleases&logo=github"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/downloads/michaelmsonne/CertificateChainExporter/total.svg" alt="Total Downloads"></a>
@@ -37,6 +35,8 @@ A Windows command-line tool written in C# that exports an Authenticode signing c
 - [License](#license)
 
 ## Introduction
+
+A Windows command-line tool written in C# that exports an Authenticode signing certificate and its available certificate chain to a PEM file.
 
 Sometimes, when digging around in strange corners, you find interesting files! Some time ago, I found `CertificateChainExporter.exe`, a Microsoft code-signed tool downloaded from [download.microsoft.com](https://download.microsoft.com/), and wanted to share the discovery here 🤣
 
