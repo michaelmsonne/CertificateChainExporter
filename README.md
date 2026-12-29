@@ -107,6 +107,16 @@ For example:
 
 The PEM contains the available chain certificates, starting with the signer. The console reports the input and output paths, certificate count, and chain-check result. Interactive output uses green for success, yellow for warnings, and red for errors; redirected output is plain text. Warnings and errors are written to standard error.
 
+### Console examples
+
+**Chain warning example** - exporting `packit.msi` found a certificate that is outside its validity period at the current system time:
+
+![Certificate chain warning when exporting packit.msi](docs/images/console-warning-packit.png)
+
+**Passing chain example** - exporting `MicrosoftEntraPrivateNetworkConnectorInstaller.1.5.5130.0.exe` produced a three-certificate chain that passed at the current system time:
+
+![Certificate chain exported successfully for a signed installer](docs/images/console-passed-installer.png)
+
 ### Exit codes
 
 | Code | Meaning |
