@@ -6,11 +6,11 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("CertificateChainExporter")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyDescription("A Windows command-line tool written in C# that exports an Authenticode signing certificate and its available certificate chain to a PEM file.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("CertificateChainExporter")]
-[assembly: AssemblyCopyright("Copyright ©  2026")]
+[assembly: AssemblyCompany("Michael Morten Sonne")]
+[assembly: AssemblyProduct("Certificate Chain Exporter")]
+[assembly: AssemblyCopyright("Copyright © Michael Morten Sonne")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

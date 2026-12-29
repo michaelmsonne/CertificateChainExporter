@@ -39,11 +39,11 @@
 
 A Windows command-line tool written in C# that exports an Authenticode signing certificate and its available certificate chain to a PEM file.
 
-Sometimes, when digging around in strange corners, you find interesting files! Some time ago, I found `CertificateChainExporter.exe`, a Microsoft code-signed tool downloaded from [download.microsoft.com](https://download.microsoft.com/download/8066229f-154d-4fa5-874f-6ba24977a098/CertificateChainExporter.exe), and wanted to share the discovery here 🤣
+Sometimes, when digging around in strange corners, you find interesting files! Some time ago, I found `CertificateChainExporter.exe`, a Microsoft code-signed tool downloaded from [https://download.microsoft.com/download/8066229f-xxxx-xxxx-xxxx-6ba24977xxxx/CertificateChainExporter.exe](https://download.microsoft.com/download/8066229f-xxxx-xxxx-xxxx-6ba24977xxxx/CertificateChainExporter.exe), and wanted to share the discovery here 🤣
 
 In my Microsoft Defender XDR view, the file appeared with **Unknown** reputation and low prevalence. That observation does not mean Defender XDR cannot recognize the file or that the file is unsafe.
 
-This repository provides a separate C# implementation that exports code-signing certificate chains to PEM files; **it is not the original Microsoft tool!**
+This repository provides a separate C# implementation that exports code-signing certificate chains to PEM files; **it is not the original Microsoft tool**, with a few more features added into it over the one from Microsoft.
 
 ### Discovery screenshots
 
@@ -62,6 +62,8 @@ This repository provides a separate C# implementation that exports code-signing 
 **VirusTotal result**
 
 ![VirusTotal result for CertificateChainExporter.exe](docs/images/virustotal-certificatechainexporter.png)
+
+Unknown file here too..
 
 ## Features
 
@@ -111,7 +113,7 @@ For example:
 
 The PEM contains the available chain certificates, starting with the signer. The console reports the input and output paths, certificate count, and chain-check result. Interactive output uses green for success, yellow for warnings, and red for errors; redirected output is plain text. Warnings and errors are written to standard error.
 
-### Console examples
+### Console examples (my tool)
 
 **Chain warning example** - exporting `packit.msi` found a certificate that is outside its validity period at the current system time:
 
@@ -120,6 +122,13 @@ The PEM contains the available chain certificates, starting with the signer. The
 **Passing chain example** - exporting `MicrosoftEntraPrivateNetworkConnectorInstaller.1.5.5130.0.exe` produced a three-certificate chain that passed at the current system time:
 
 ![Certificate chain exported successfully for a signed installer](docs/images/console-passed-installer.png)
+
+### Console example (Microsoft original)
+
+The original Microsoft-signed `CertificateChainExporter.exe` produced `addata.pem` for `MicrosoftEntraPrivateNetworkConnectorInstaller.1.5.5130.0.exe`, reported one signing chain and exported three certificates:
+
+![Microsoft original CertificateChainExporter console output for a signed installer](docs/images/console-microsoft-original.png)
+Note: that the Microsoft original tool does not report chain warnings or validity issues, and it does not create missing output directories.
 
 ### Exit codes
 
