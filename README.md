@@ -4,10 +4,10 @@
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/michaelmsonne/CertificateChainExporter?include_prereleases&logo=github"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/downloads/michaelmsonne/CertificateChainExporter/total.svg" alt="Total Downloads"></a>
   <a href="https://www.linkedin.com/in/michaelmsonne/"><img alt="Made by" src="https://img.shields.io/static/v1?label=made%20by&message=Michael%20Morten%20Sonne&color=04D361"></a>
-  <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/top/CertificateChainExporterATE/GitHubBackupTool.svg"></a>
+  <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/top/CertificateChainExporterATE/CertificateChainExporter.svg"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/michaelmsonne/CertificateChainExporter"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/pulls"><img alt="GitHub pull requests" src="https://img.shields.io/github/issues-pr/michaelmsonne/CertificateChainExporter"></a>
-  <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/code-size/CertificateChainExporter/GitHubBackupTool.svg"></a>
+  <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/code-size/CertificateChainExporter/CertificateChainExporter.svg"></a>
   <img src="https://visitor-badge.laobi.icu/badge?page_id=michaelmsonne.CertificateChainExporter.README" alt="Visitors">
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/platform-Windows-blue" alt="Platform: Windows"></a>
   <a href="https://dotnet.microsoft.com/download/dotnet-framework/net48"><img src="https://img.shields.io/badge/.NET%20Framework-4.8-purple" alt=".NET Framework 4.8"></a>
@@ -16,11 +16,11 @@
 </p>
 
 <div align="center">
-  <a href="https://github.com/michaelmsonne/TEMPLATE/issues/new?assignees=&labels=bug&template=01_BUG_REPORT.md&title=bug%3A+">Report a Bug</a>
+  <a href="https://github.com/michaelmsonne/CertificateChainExporter/issues/new?assignees=&labels=bug&template=01_BUG_REPORT.md&title=bug%3A+">Report a Bug</a>
   ·
-  <a href="https://github.com/michaelmsonne/TEMPLATE/issues/new?assignees=&labels=enhancement&template=02_FEATURE_REQUEST.md&title=feat%3A+">Request a Feature</a>
+  <a href="https://github.com/michaelmsonne/CertificateChainExporter/issues/new?assignees=&labels=enhancement&template=02_FEATURE_REQUEST.md&title=feat%3A+">Request a Feature</a>
   .
-  <a href="https://github.com/michaelmsonne/TEMPLATE/discussions">Ask a Question</a>
+  <a href="https://github.com/michaelmsonne/CertificateChainExporter/discussions">Ask a Question</a>
 </div>
 
 ## Contents
