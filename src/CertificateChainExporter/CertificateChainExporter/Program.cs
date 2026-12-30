@@ -46,7 +46,7 @@ namespace CertificateChainExporter
                 var outputDirectory = Path.GetDirectoryName(outputPath);
                 if (!Directory.Exists(outputDirectory))
                 {
-                    Directory.CreateDirectory(outputDirectory);
+                    if (outputDirectory != null) Directory.CreateDirectory(outputDirectory);
                 }
                 using (var signingCertificate = X509Certificate.CreateFromSignedFile(binaryPath))
                 using (var signer = new X509Certificate2(signingCertificate))
