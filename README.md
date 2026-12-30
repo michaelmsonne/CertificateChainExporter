@@ -4,7 +4,7 @@
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/michaelmsonne/CertificateChainExporter?include_prereleases&logo=github"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/downloads/michaelmsonne/CertificateChainExporter/total.svg" alt="Total Downloads"></a>
   <a href="https://www.linkedin.com/in/michaelmsonne/"><img alt="Made by" src="https://img.shields.io/static/v1?label=made%20by&message=Michael%20Morten%20Sonne&color=04D361"></a>
-  <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/top/CertificateChainExporterATE/CertificateChainExporter.svg"></a>
+  <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/top/CertificateChainExporter/CertificateChainExporter.svg"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/michaelmsonne/CertificateChainExporter"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter/pulls"><img alt="GitHub pull requests" src="https://img.shields.io/github/issues-pr/michaelmsonne/CertificateChainExporter"></a>
   <a href="https://github.com/michaelmsonne/CertificateChainExporter"><img src="https://img.shields.io/github/languages/code-size/CertificateChainExporter/CertificateChainExporter.svg"></a>
